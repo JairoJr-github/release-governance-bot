@@ -1,0 +1,23 @@
+Release governance · 2026-12-22
+Adherence: 44% (7/16 cards follow the standard)
+
+▸ 2026.12.3 (freeze 2026-12-18, ship 2026-12-23): 5 pending of 8
+  • [PAY-150] New installment plan for premium tier · ana.ribeiro: after code freeze without an exception
+  • [CHK-88] One-page checkout A/B flag · bruno.alves: after code freeze, exception waiting for approval
+  • [CHK-91] Fix coupon rounding on mixed carts · bruno.alves: missing test_evidence; no update for 10 days; after code freeze without an exception
+  • [PLT-310] Upgrade ingress controller to 1.11 · carla.souza: high-risk change needs an approver from the CAB list; after code freeze, exception past SLA (escalated)
+  • PLT-312 Bump base image · no owner: title must look like '[KEY-123] short description'; missing owner; after code freeze without an exception
+
+▸ 2027.01.1 (freeze 2027-01-08, ship 2027-01-12): 3 pending of 5
+  • [MOB-79] Offline cart sync · diego.lima: high-risk change needs an approver from the CAB list
+  • [DAT-21] Daily revenue export to warehouse · erika.nunes: missing rollback_plan; no update for 12 days
+  • [CHK-95] Address autocomplete · fabio.rocha: risk 'critical' is not one of ['low', 'medium', 'high']
+
+▸ 2027.01.2 (freeze 2027-01-22, ship 2027-01-26): 0 pending of 2
+
+▸ 2027.02.1: 1 pending of 1
+  • [MOB-81] Dark mode · diego.lima: release '2027.02.1' is not in the calendar
+
+Exceptions waiting for approval (release-manager, cab-lead, eng-director):
+  • [CHK-88] One-page checkout A/B flag: Marketing campaign starts Dec 26
+  • [PLT-310] Upgrade ingress controller to 1.11: CVE fix required by security team ⚠ ESCALATED

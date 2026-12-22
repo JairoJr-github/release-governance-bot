@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --line:#e6e6e6; --mute:#6b6b6b; --accent:#FF5A1F; --ok:#0b0b0b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Inter Tight",system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+  header { background:var(--ink); color:#fff; padding:28px 40px; display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  header h1 span { color:var(--accent); }
+  header p { margin:6px 0 0; color:#bdbdbd; font-size:14px; }
+  .filters { display:flex; gap:10px; }
+  select { font:inherit; font-size:14px; padding:8px 12px; border-radius:8px; border:1px solid #333; background:#161616; color:#fff; }
+  main { padding:28px 40px 60px; max-width:1280px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .kpi { border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .kpi b { display:block; font-size:38px; font-weight:800; letter-spacing:-.03em; }
+  .kpi span { color:var(--mute); font-size:13px; }
+  .kpi.hot b { color:var(--accent); }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; margin:34px 0 12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .bar { display:grid; grid-template-columns:110px 1fr 96px; align-items:center; gap:10px; margin:8px 0; font-size:14px; }
+  .track { height:12px; background:#f1f1f1; border-radius:6px; overflow:hidden; }
+  .fill { height:100%; background:var(--ink); }
+  .fill.low { background:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); border-bottom:2px solid var(--ink); padding:8px 6px; }
+  td { border-bottom:1px solid var(--line); padding:10px 6px; vertical-align:top; }
+  td a { color:var(--ink); font-weight:600; }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--ink); margin:0 4px 4px 0; }
+  .tag.bad { border-color:var(--accent); color:var(--accent); }
+  .tag.ok { background:var(--ink); color:#fff; }
+  .empty { color:var(--mute); padding:12px 0; }
+  @media (max-width:800px) { .kpis,.grid2 { grid-template-columns:1fr 1fr; } main,header { padding:20px; } }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Release <span>governance</span></h1><p id="gen"></p></div>
+  <div class="filters">
+    <select id="f-release" aria-label="Release"><option value="">All releases</option></select>
+    <select id="f-team" aria-label="Team"><option value="">All teams</option></select>
+  </div>
+</header>
+<main>
+  <section class="kpis">
+    <div class="kpi"><b id="k-adh"></b><span>adherence to the standard</span></div>
+    <div class="kpi"><b id="k-cards"></b><span>cards in scope</span></div>
+    <div class="kpi hot"><b id="k-bad"></b><span>cards out of standard</span></div>
+    <div class="kpi hot"><b id="k-exc"></b><span>exceptions waiting for approval</span></div>
+  </section>
+  <div class="grid2">
+    <section><h2>Adherence by release</h2><div id="by-release"></div></section>
+    <section><h2>Adherence by team</h2><div id="by-team"></div></section>
+  </div>
+  <h2>Cards out of standard</h2>
+  <table><thead><tr><th>Card</th><th>Release</th><th>Team / owner</th><th>What to fix</th></tr></thead><tbody id="bad"></tbody></table>
+  <h2>Exception flow</h2>
+  <table><thead><tr><th>Card</th><th>Reason</th><th>State</th><th>Decided by</th></tr></thead><tbody id="exc"></tbody></table>
+</main>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+$("gen").textContent = "Generated " + DATA.generated + " · " + DATA.rows.length + " cards";
+const uniq = k => [...new Set(DATA.rows.map(r => r[k]).filter(Boolean))].sort();
+for (const [id, k] of [["f-release", "release"], ["f-team", "team"]])
+  for (const v of uniq(k)) $(id).append(new Option(v, v));
+
+function bars(target, rows, key) {
+  const g = {};
+  for (const r of rows) { const k = r[key] || "unassigned"; g[k] ??= [0, 0]; g[k][0]++; g[k][1] += r.issues.length ? 0 : 1; }
+  target.replaceChildren();
+  for (const [k, [t, ok]] of Object.entries(g).sort()) {
+    const pct = Math.round(100 * ok / t), row = el("div", null, "bar"), track = el("div", null, "track"), fill = el("div", null, "fill" + (pct < 80 ? " low" : ""));
+    fill.style.width = pct + "%"; track.append(fill);
+    row.append(el("span", k), track, el("b", pct + "% · " + ok + "/" + t));
+    target.append(row);
+  }
+  if (!rows.length) target.append(el("p", "No cards.", "empty"));
+}
+
+function link(r) { const a = el("a", r.title.includes(r.id.replace("#", "")) ? r.title : r.id + " " + r.title); if (r.url) { a.href = r.url; a.target = "_blank"; a.rel = "noreferrer"; } return a; }
+
+function render() {
+  const rel = $("f-release").value, team = $("f-team").value;
+  const rows = DATA.rows.filter(r => (!rel || r.release === rel) && (!team || r.team === team));
+  const bad = rows.filter(r => r.issues.length), waiting = rows.filter(r => ["pending", "escalated"].includes(r.exception_state));
+  $("k-adh").textContent = rows.length ? Math.round(100 * (rows.length - bad.length) / rows.length) + "%" : "–";
+  $("k-cards").textContent = rows.length; $("k-bad").textContent = bad.length; $("k-exc").textContent = waiting.length;
+  bars($("by-release"), rows, "release"); bars($("by-team"), rows, "team");
+
+  $("bad").replaceChildren();
+  for (const r of bad) {
+    const tr = el("tr"), c = el("td"), fix = el("td");
+    c.append(link(r));
+    for (const i of r.issues) fix.append(el("span", i.message, "tag bad"));
+    tr.append(c, el("td", r.release || "—"), el("td", (r.team || "—") + " / " + (r.owner || "—")), fix);
+    $("bad").append(tr);
+  }
+  if (!bad.length) { const tr = el("tr"), td = el("td", "Every card follows the standard.", "empty"); td.colSpan = 4; tr.append(td); $("bad").append(tr); }
+
+  $("exc").replaceChildren();
+  for (const r of rows.filter(r => r.exception_state !== "none")) {
+    const tr = el("tr"), c = el("td"), st = el("td"), s = r.exception_state;
+    c.append(link(r));
+    st.append(el("span", s, "tag " + (s === "approved" ? "ok" : "bad")));
+    const ex = r.exception || {};
+    tr.append(c, el("td", ex.reason || "—"), st, el("td", ex.approved_by || ex.rejected_by || "waiting"));
+    $("exc").append(tr);
+  }
+}
+$("f-release").onchange = $("f-team").onchange = render;
+render();
+</script>
+</body>
+</html>

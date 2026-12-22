@@ -1,0 +1,24 @@
+# Release governance policy. Everything the bot enforces lives in this file.
+
+title_pattern = '^\[[A-Z]+-\d+\] .{8,}'   # e.g. "[PAY-142] Retry card capture on timeout"
+required_fields = ["release", "owner", "team", "risk", "rollback_plan", "test_evidence"]
+risk_levels = ["low", "medium", "high"]
+stale_after_days = 5
+exception_sla_hours = 24          # pending exceptions older than this get escalated
+# Who may approve: names in JSON cards, GitHub logins for issue comments.
+approvers = ["release-manager", "cab-lead", "eng-director", "JairoJr-github"]
+
+[[releases]]
+name = "2026.12.3"
+freeze = "2026-12-18"
+release = "2026-12-23"
+
+[[releases]]
+name = "2027.01.1"
+freeze = "2027-01-08"
+release = "2027-01-12"
+
+[[releases]]
+name = "2027.01.2"
+freeze = "2027-01-22"
+release = "2027-01-26"

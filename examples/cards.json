@@ -1,0 +1,232 @@
+[
+  {
+    "id": "PAY-142",
+    "title": "[PAY-142] Retry card capture on gateway timeout",
+    "release": "2026.12.3",
+    "team": "payments",
+    "owner": "ana.ribeiro",
+    "risk": "medium",
+    "status": "done",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/pay-142",
+    "updated_at": "2026-12-17",
+    "approvals": []
+  },
+  {
+    "id": "PAY-150",
+    "title": "[PAY-150] New installment plan for premium tier",
+    "release": "2026.12.3",
+    "team": "payments",
+    "owner": "ana.ribeiro",
+    "risk": "high",
+    "status": "ready",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/pay-150",
+    "updated_at": "2026-12-21",
+    "approvals": [
+      "cab-lead"
+    ]
+  },
+  {
+    "id": "PAY-151",
+    "title": "[PAY-151] Change fraud score threshold",
+    "release": "2026.12.3",
+    "team": "payments",
+    "owner": "leo.martins",
+    "risk": "high",
+    "status": "in_progress",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/pay-151",
+    "updated_at": "2026-12-20",
+    "approvals": [
+      "cab-lead"
+    ],
+    "exception": {
+      "requested": true,
+      "requested_at": "2026-12-19T15:00:00Z",
+      "reason": "Chargeback spike, fix must ship before holidays",
+      "approved_by": "release-manager"
+    }
+  },
+  {
+    "id": "CHK-88",
+    "title": "[CHK-88] One-page checkout A/B flag",
+    "release": "2026.12.3",
+    "team": "checkout",
+    "owner": "bruno.alves",
+    "risk": "medium",
+    "status": "in_progress",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/chk-88",
+    "updated_at": "2026-12-21",
+    "approvals": [],
+    "exception": {
+      "requested": true,
+      "requested_at": "2026-12-21T18:00:00Z",
+      "reason": "Marketing campaign starts Dec 26"
+    }
+  },
+  {
+    "id": "CHK-91",
+    "title": "[CHK-91] Fix coupon rounding on mixed carts",
+    "release": "2026.12.3",
+    "team": "checkout",
+    "owner": "bruno.alves",
+    "risk": "low",
+    "status": "ready",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "",
+    "updated_at": "2026-12-12",
+    "approvals": []
+  },
+  {
+    "id": "PLT-310",
+    "title": "[PLT-310] Upgrade ingress controller to 1.11",
+    "release": "2026.12.3",
+    "team": "platform",
+    "owner": "carla.souza",
+    "risk": "high",
+    "status": "in_progress",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/plt-310",
+    "updated_at": "2026-12-20",
+    "approvals": [],
+    "exception": {
+      "requested": true,
+      "requested_at": "2026-12-19T09:00:00Z",
+      "reason": "CVE fix required by security team"
+    }
+  },
+  {
+    "id": "PLT-312",
+    "title": "Bump base image",
+    "release": "2026.12.3",
+    "team": "platform",
+    "owner": "",
+    "risk": "low",
+    "status": "ready",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/plt-312",
+    "updated_at": "2026-12-19",
+    "approvals": []
+  },
+  {
+    "id": "MOB-77",
+    "title": "[MOB-77] Push notification opt-in screen",
+    "release": "2027.01.1",
+    "team": "mobile",
+    "owner": "diego.lima",
+    "risk": "low",
+    "status": "in_progress",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/mob-77",
+    "updated_at": "2026-12-21",
+    "approvals": []
+  },
+  {
+    "id": "MOB-79",
+    "title": "[MOB-79] Offline cart sync",
+    "release": "2027.01.1",
+    "team": "mobile",
+    "owner": "diego.lima",
+    "risk": "high",
+    "status": "in_progress",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/mob-79",
+    "updated_at": "2026-12-21",
+    "approvals": []
+  },
+  {
+    "id": "DAT-21",
+    "title": "[DAT-21] Daily revenue export to warehouse",
+    "release": "2027.01.1",
+    "team": "data",
+    "owner": "erika.nunes",
+    "risk": "medium",
+    "status": "todo",
+    "rollback_plan": "",
+    "test_evidence": "https://ci.example.com/run/dat-21",
+    "updated_at": "2026-12-10",
+    "approvals": []
+  },
+  {
+    "id": "PAY-160",
+    "title": "[PAY-160] PIX refund status webhook",
+    "release": "2027.01.1",
+    "team": "payments",
+    "owner": "leo.martins",
+    "risk": "medium",
+    "status": "in_progress",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/pay-160",
+    "updated_at": "2026-12-22",
+    "approvals": []
+  },
+  {
+    "id": "CHK-95",
+    "title": "[CHK-95] Address autocomplete",
+    "release": "2027.01.1",
+    "team": "checkout",
+    "owner": "fabio.rocha",
+    "risk": "critical",
+    "status": "todo",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/chk-95",
+    "updated_at": "2026-12-20",
+    "approvals": []
+  },
+  {
+    "id": "PLT-320",
+    "title": "[PLT-320] Move logs to object storage",
+    "release": "2027.01.2",
+    "team": "platform",
+    "owner": "carla.souza",
+    "risk": "medium",
+    "status": "todo",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/plt-320",
+    "updated_at": "2026-12-22",
+    "approvals": []
+  },
+  {
+    "id": "DAT-25",
+    "title": "[DAT-25] Churn model feature store",
+    "release": "2027.01.2",
+    "team": "data",
+    "owner": "erika.nunes",
+    "risk": "low",
+    "status": "todo",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/dat-25",
+    "updated_at": "2026-12-22",
+    "approvals": []
+  },
+  {
+    "id": "MOB-81",
+    "title": "[MOB-81] Dark mode",
+    "release": "2027.02.1",
+    "team": "mobile",
+    "owner": "diego.lima",
+    "risk": "low",
+    "status": "todo",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/mob-81",
+    "updated_at": "2026-12-22",
+    "approvals": []
+  },
+  {
+    "id": "PLT-305",
+    "title": "[PLT-305] Rotate database credentials",
+    "release": "2026.12.3",
+    "team": "platform",
+    "owner": "carla.souza",
+    "risk": "high",
+    "status": "done",
+    "rollback_plan": "Revert deploy via pipeline (previous tag)",
+    "test_evidence": "https://ci.example.com/run/plt-305",
+    "updated_at": "2026-12-16",
+    "approvals": [
+      "eng-director"
+    ]
+  }
+]

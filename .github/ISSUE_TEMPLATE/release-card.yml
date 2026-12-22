@@ -1,0 +1,28 @@
+name: Release card
+description: A change that ships in a release. The governance bot checks every field.
+title: "[KEY-123] "
+labels: [release-card]
+body:
+  - type: input
+    id: release
+    attributes: {label: Release, placeholder: "2027.01.1"}
+  - type: input
+    id: owner
+    attributes: {label: Owner, placeholder: "github handle or name"}
+  - type: dropdown
+    id: team
+    attributes: {label: Team, options: [payments, checkout, platform, mobile, data]}
+  - type: dropdown
+    id: risk
+    attributes: {label: Risk, options: [low, medium, high]}
+  - type: textarea
+    id: rollback
+    attributes: {label: Rollback plan, placeholder: "How do we undo this in under 15 minutes?"}
+  - type: input
+    id: tests
+    attributes: {label: Test evidence, placeholder: "link to CI run, test report or QA sign-off"}
+  - type: textarea
+    id: exception
+    attributes:
+      label: Exception reason
+      description: Only if this must ship after code freeze. Also add the label exception:requested.
